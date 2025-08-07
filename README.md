@@ -44,3 +44,8 @@ instead you can create your own server. the main functions of the project are:
 -threads and comments, you will need to generate a restful service (i strongly suggest to build on expressJS but this is not mandatory)
 
 you should use socket.io for the messaging part.
+
+## Please Note
+This repo is built to show the code of this project to job interviewers and passionate developers.
+
+If you'd like to see the entier commit history, contact me and we can discuss about it. 
