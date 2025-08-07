@@ -1,0 +1,70 @@
+.friend-requests-container {
+    max-width: 400px;
+    margin: auto;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color:var(--background-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .friend-requests-container h3 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 1em;
+  }
+  
+  .friend-requests-list {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .friend-request-item {
+    padding: 1em;
+    margin-bottom: 1em;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background-color:var(--background-color);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .friend-request-item .request-info p {
+    margin: 0.5em 0;
+    color: var(--text-color);
+  }
+  
+  .friend-request-item .request-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1em;
+  }
+  
+  .friend-request-item .accept-button,
+  .friend-request-item .reject-button {
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .friend-request-item .accept-button {
+    background-color: #4caf50;
+    color: white;
+  }
+  
+  .friend-request-item .accept-button:hover {
+    background-color: #45a049;
+  }
+  
+  .friend-request-item .reject-button {
+    background-color: #f44336;
+    color: white;
+  }
+  
+  .friend-request-item .reject-button:hover {
+    background-color: #e53935;
+  }
+  

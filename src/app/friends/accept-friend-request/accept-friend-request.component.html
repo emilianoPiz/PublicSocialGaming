@@ -1,0 +1,27 @@
+<div class="friend-requests-container">
+  <h3>Friend requests</h3>
+  <ul class="friend-requests-list">
+    <li *ngFor="let request of pendingRequests" class="friend-request-item">
+      <div class="request-info">
+        <p>Mittente: {{ request.sender.username }}</p>
+      </div>
+      <div class="request-actions">
+        <ng-template #retireRequest>
+          <button (click)="rejectRequest(request.id)" class="reject-button">
+            Retire
+          </button>
+        </ng-template>
+        <ng-container
+          *ngIf="request.sender.id !== this.user.id; else retireRequest"
+        >
+          <button (click)="acceptRequest(request.id)" class="accept-button">
+            Accept
+          </button>
+          <button (click)="rejectRequest(request.id)" class="reject-button">
+            refuse
+          </button>
+        </ng-container>
+      </div>
+    </li>
+  </ul>
+</div>

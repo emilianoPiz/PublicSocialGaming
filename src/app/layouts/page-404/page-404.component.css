@@ -1,0 +1,130 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--background-color) 0%, var(--primary-color) 100%);
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+    animation: backgroundAnim 10s infinite alternate;
+}
+
+.error {
+    animation: fadeInDown 1s ease-out;
+}
+
+.error-code {
+    font-size: 12rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 0;
+    text-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.error-message {
+    font-size: 1.75rem;
+    margin: 0;
+    color: var(--text-color);
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.redirects {
+    margin-top: 30px;
+    animation: fadeInUp 2s ease-out;
+}
+
+.links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    background-color: var(--button-color);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.link span {
+    z-index: 2;
+    position: relative;
+}
+
+.link i {
+    font-size: 1.5rem;
+    margin-left: 10px;
+    z-index: 2;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.link::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: var(--accent-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+}
+
+.link:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+.link:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.link:hover i {
+    transform: translateX(5px);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes backgroundAnim {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}

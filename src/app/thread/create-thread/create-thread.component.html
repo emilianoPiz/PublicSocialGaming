@@ -1,0 +1,77 @@
+<h1 mat-dialog-title class="modern-title">Create Thread</h1>
+<div mat-dialog-content>
+  <form #threadForm="ngForm">
+    <mat-form-field class="custom-card">
+      <mat-label>Title</mat-label>
+      <input
+        matInput
+        [(ngModel)]="title"
+        name="title"
+        required
+        maxlength="60"
+        minlength="10"
+        #titleInput="ngModel"
+      />
+      <mat-error *ngIf="titleInput.errors?.['required']"
+        >Title is required</mat-error
+      >
+      <mat-error *ngIf="titleInput.errors?.['minlength']"
+        >Title must be at least 10 characters long</mat-error
+      >
+      <mat-error *ngIf="titleInput.errors?.['maxlength']"
+        >Title cannot exceed 60 characters</mat-error
+      >
+    </mat-form-field>
+
+    <mat-form-field class="modern-field">
+      <mat-label>Description</mat-label>
+      <mat-select
+        [(ngModel)]="description"
+        name="description"
+        required
+        #descriptionInput="ngModel"
+      >
+        <mat-option *ngFor="let type of typeOfPost" [value]="type.viewValue">
+          {{ type.viewValue }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="descriptionInput.errors?.['required']"
+        >Description is required</mat-error
+      >
+    </mat-form-field>
+
+    <mat-form-field class="modern-field">
+      <mat-label>Main Comment</mat-label>
+      <textarea
+        matInput
+        [(ngModel)]="mainComment"
+        name="mainComment"
+        required
+        maxlength="1500"
+        minlength="15"
+        #mainCommentInput="ngModel"
+      ></textarea>
+      <mat-error *ngIf="mainCommentInput.errors?.['required']"
+        >Main comment is required</mat-error
+      >
+      <mat-error *ngIf="mainCommentInput.errors?.['minlength']"
+        >Main comment must be at least 15 characters long</mat-error
+      >
+      <mat-error *ngIf="mainCommentInput.errors?.['maxlength']"
+        >Main comment cannot exceed 1500 characters</mat-error
+      >
+    </mat-form-field>
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()" class="modern-button">Cancel</button>
+  <button
+    mat-button
+    (click)="createThread(threadForm)"
+    [disabled]="!threadForm.valid"
+    cdkFocusInitial
+    class="modern-button"
+  >
+    Create
+  </button>
+</div>

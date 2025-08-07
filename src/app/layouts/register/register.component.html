@@ -1,0 +1,42 @@
+<div class="register-container">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- Username Field -->
+    <mat-form-field class="form-group">
+      <mat-label>Username</mat-label>
+      <input matInput type="text" formControlName="username" />
+      @if (submitted && f['username'].errors) {
+      <mat-error>
+        @if (f['username'].errors['required']) { Username is required }
+      </mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Email Field -->
+    <mat-form-field class="form-group">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" />
+      @if (submitted && f['email'].errors) {
+      <mat-error>
+        @if (f['email'].errors['required']) { Email is required } @if
+        (f['email'].errors['email']) { Email must be valid }
+      </mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Password Field -->
+    <mat-form-field class="form-group">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" />
+      @if (submitted && f['password'].errors) {
+      <mat-error>
+        @if (f['password'].errors['required']) { Password is required } @if
+        (f['password'].errors['minlength']) { Password must be at least 6
+        characters long }
+      </mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Submit Button -->
+    <button type="submit">Register</button>
+  </form>
+</div>

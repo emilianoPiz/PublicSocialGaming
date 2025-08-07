@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="pending-requests">
+    <app-friend-requests></app-friend-requests>
+  </div>
+  <div class="profile-container">
+    @if (user) {
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-picture neon-border"></div>
+        @if (isCurrentUser) {
+        <div class="profile-details">
+          <h2>{{ user.name }}</h2>
+        </div>
+        } @else {
+        <div class="profile-details">
+          <h2>{{ user.username }}</h2>
+        </div>
+        }
+      </div>
+      @if(isCurrentUser){
+      <div class="password-disclaimer">
+        <h3 id="title">Update Password</h3>
+        <p>
+          BEWARE: WE CAN NOT RECOVER YOUR PASSWORD, IF YOU LOSE IT THE ONLY WAY
+          TO BE BACK ON SOGA IS TO CREATE ANOTHER ACCOUNT
+        </p>
+      </div>
+      <div class="password-update-form neon-border text-center">
+        <form (ngSubmit)="updatePassword()">
+          <div>
+            <label for="currentPassword">Current Password:</label>
+            <input
+              type="password"
+              id="currentPassword"
+              [(ngModel)]="currentPassword"
+              name="currentPassword"
+              required
+            />
+          </div>
+          <div>
+            <label for="newPassword">New Password:</label>
+            <input
+              type="password"
+              id="newPassword"
+              [(ngModel)]="newPassword"
+              name="newPassword"
+              required
+            />
+          </div>
+          <button mat-stroked-button type="submit" class="neon-button">
+            Update Password
+          </button>
+        </form>
+        @if(passwordUpdateSuccess){
+        <div class="success-message">Password updated successfully!</div>
+        } @if(passwordUpdateError){
+        <div class="error-message">{{ passwordUpdateError }}</div>
+        }
+      </div>
+      } @if (!isCurrentUser) {
+      <div class="actions" (click)="sendFriendRequest()">
+        <button mat-stroked-button class="neon-button">Add Friend</button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

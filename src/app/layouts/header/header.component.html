@@ -1,0 +1,55 @@
+<header class="header">
+  <div class="container">
+    <div class="row align-center">
+      <div class="col-auto">
+        <button mat-icon-button (click)="toggleSidenav()" class="menu-button">
+          <mat-icon>menu</mat-icon>
+        </button>
+      </div>
+      <div class="col" routerLink="/home">
+        <span class="title">Social Gaming</span>
+      </div>
+      <div>
+        <app-theme-bar> </app-theme-bar>
+      </div>
+      <div class="col-auto">
+        <nav>
+          @if (!isLoggedIn()) {
+
+          <button mat-button routerLink="/login" class="nav-btn">Login</button>
+          <button mat-button routerLink="/register" class="nav-btn">
+            Registrati
+          </button>
+          } @else {
+          <button mat-button [matMenuTriggerFor]="menu" class="nav-btn">
+            Profile
+          </button>
+
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item routerLink="/profile">View Profile</button>
+            <button class="logout-button" mat-menu-item (click)="logout()">
+              Logout
+            </button>
+          </mat-menu>
+          }
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" class="sidenav">
+    <mat-nav-list class="mat-sidenav-content">
+      <li class="mat-sidenav-content-link" routerLink="/">Home</li>
+      <li class="mat-sidenav-content-link" routerLink="/threads">Threads</li>
+      <li class="mat-sidenav-content-link" routerLink="/friends">Friends</li>
+      @if (isLoggedIn()) {
+      <li><a class="mat-sidenav-content-link" (click)="logout()">Logout</a></li>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

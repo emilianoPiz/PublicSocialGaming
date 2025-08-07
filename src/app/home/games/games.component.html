@@ -1,0 +1,40 @@
+<app-search-bar
+  ParentComponent="games"
+  (searchEvent)="onSearch($event)"
+></app-search-bar>
+
+@if (displayedGames.length) {
+<div class="games-container">
+  <div class="games-grid">
+    @for (game of displayedGames; track game.id) {
+    <mat-card class="game-card" (click)="goToGameDetails(game.id)">
+      <mat-card-header>
+        <mat-card-title class="game-card-title">{{
+          game.title
+        }}</mat-card-title>
+      </mat-card-header>
+      <img mat-card-image [src]="game.thumbnail" [alt]="game.title" />
+      <mat-card-content>
+        <p>{{ game.short_description }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button color="primary" (click)="goToGameDetails(game.id)">
+          See Details!
+        </a>
+      </mat-card-actions>
+    </mat-card>
+    }
+  </div>
+  <div class="load-more">
+    @if (currentIndex < games.length) {
+    <button mat-stroked-button color="primary" (click)="loadMoreGames()">
+      Load More
+    </button>
+    }
+  </div>
+</div>
+} @else {
+<ng-template #noGamesTemplate>
+  <p>No games available.</p>
+</ng-template>
+}

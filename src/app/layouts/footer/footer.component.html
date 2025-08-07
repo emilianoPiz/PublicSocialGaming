@@ -1,0 +1,37 @@
+<footer class="footer">
+  <div class="container">
+    @for (section of footerSections; track section) {
+    <div class="footer-section">
+      <h5 mat-subheader>{{ section.title }}</h5>
+      <ul>
+        @for (link of section.links; track link) {
+        <li>
+          <a mat-button color="primary" href="#">{{ link }}</a>
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>
+  <div class="border-top text-center">
+    <p id="copyrights">&copy; {{ thisYear }} SOGA (SOcial GAming).</p>
+    <p>
+      All rights reserved. made by
+      <a href="https://github.com/emilianoPiz">Dev Emiliano</a> with angular
+      material 18+
+    </p>
+    <p id="copyrights">
+      this site is possible with the free to game API, don't forget to check
+      them <a href="https://www.freetogame.com/">here</a>
+    </p>
+  </div>
+
+  <button
+    mat-fab
+    class="scroll-top-button"
+    (click)="scrollToTop()"
+    [class.visible]="showScrollButton"
+  >
+    <mat-icon>arrow_upward</mat-icon>
+  </button>
+</footer>

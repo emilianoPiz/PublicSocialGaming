@@ -1,0 +1,132 @@
+@use "@angular/material" as mat;
+
+@include mat.core();
+body{
+  margin:0
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--text-color), 0 0 20px var(--background-color);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--text-color), 0 0 40px var(--background-color);
+  }}
+  [data-theme='light'] {
+    --primary-color: #e0e0e0;
+    --accent-color: #9a9a9a;
+    --background-color: #f5f5f5;
+    --text-color: #0a0a0a; 
+    --button-color: #ffffff;
+}
+
+  
+[data-theme='balanced'] {
+  --primary-color: #d4d4d4;
+  --accent-color: #b0b0b0;
+  --background-color: #242526; 
+  --text-color: #f5b18c; 
+  --button-color: #1a1a1a;
+}
+
+  
+  [data-theme='dark'] {
+    --primary-color: #484848;
+    --accent-color: #a0a0a0;
+    --background-color: #1a1a1a;
+    --text-color: #e5e5e5;
+    --button-color: #444444;
+  }
+  
+  [data-theme='gold'] {
+    --primary-color: #ffc800;
+    --accent-color: #ffeb73;
+    --background-color: #0a0a0a;
+    --text-color: #e6ac2f; /* Made the text color slightly more muted for better readability */
+    --button-color: #000000;
+}
+
+  
+  [data-theme='forest'] {
+    --primary-color: #417856;
+    --accent-color: #55a77d;
+    --background-color: #1a242d;
+    --text-color: #d4e2d7; /* Slightly brightened the text color for improved readability */
+    --button-color: #88c798;
+}
+
+  
+[data-theme='silver'] {
+  --primary-color: #d1d1d1;
+  --accent-color: #e0e0e0;
+  --background-color: #f9f9f9;
+  --text-color: #4a4a4a; /* Darkened the text color to ensure readability against the light background */
+  --button-color: #e5e5e5;
+}
+
+   
+  [data-theme='vaporwave'] {
+    --primary-color: #28a199;
+    --accent-color: #018b8b;
+    --background-color: #c584d3;
+    --text-color: #ffffff; /* Changed text color to white for better readability against the vibrant background */
+    --button-color: #cf88b8;
+}
+
+[data-theme='candy'] {
+  --primary-color: #ff66b2;
+  --accent-color: #ff99cc;
+  --background-color: #ffe6f2;
+  --text-color: #ff4081; /* Kept the text color bright but ensured it contrasts well with the background */
+  --button-color: #ff80bf;
+}
+
+  
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: var(--background-color) !important;
+  color: var(--text-color) !important;
+}
+/*Manipulate background color on hover and focus*/
+.mat-mdc-form-field-focus-overlay {
+    background-color: transparent !important;
+}
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
+  color: var(--text-color)  !important;
+}
+.mat-mdc-form-field:not(.mat-form-field-disabled) .mat-mdc-floating-label.mdc-floating-label{
+  color: var(--text-color)
+}
+// .mat-mdc-form-field:not(.mat-form-field-disabled) .mat-mdc-floating-label.mdc-floating-label{
+//   top: 10% !important;
+// }
+.mat-mdc-button:not(:disabled) {
+  color: var(--text-color)!important;
+}
+.mat-drawer-content{
+  overflow: hidden;
+  background-color: var(--background-color) !important;
+}
+.mat-sidenav-content{
+  overflow: hidden ;
+}
+.mat-mdc-form-field.mat-focused:not(.mat-form-field-disabled) .mdc-floating-label {
+  color: var(--text-color) !important; 
+  top: 0; 
+  background-color: var(--background-color);
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-color);
+  -webkit-box-shadow: 0 0 0px 1000px var(--background-color) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+.mat-mdc-menu-content{
+  padding: 0  !important;
+}

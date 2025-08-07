@@ -1,0 +1,82 @@
+:host {
+  display: block;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+button {
+  color: var(--primary-color);
+  background-color: var(--accent-color);
+}
+
+.mat-sidenav-content-link{
+  cursor: pointer;
+}
+
+.header {
+  background-color: var(--background-color);
+  border-bottom: 1px solid var(--background-color);
+  padding: 0.5rem 1rem;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+
+      .col {
+        flex: 1;
+      }
+
+      .col-auto {
+        flex: 0 0 auto;
+      }
+
+      .menu-button {
+        margin-right: 1rem;
+      }
+
+      .title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor:pointer;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+
+        .nav-btn {
+          margin-left: 0.5rem;
+        }
+      }
+    }
+  }
+}
+
+
+
+.sidenav-container {
+  height: 100vh;
+
+  .sidenav {
+    width: 250px;
+    background-color: var(--background-color);
+    color: var(--text-color)
+  }
+  li{
+    color: var(--text-color) !important;
+    padding: 20px;
+    font-size:1.15rem;
+    margin:20px;
+  }
+
+  .sidenav-content {
+    padding: 1rem;
+  }
+}
+

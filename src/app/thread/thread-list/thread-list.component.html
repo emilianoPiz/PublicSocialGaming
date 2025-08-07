@@ -1,0 +1,99 @@
+<div class="thread-list">
+  <h2 class="thread-title">Threads</h2>
+  <p class="subtitle">
+    Explore threads and connect with users. Click on a profile to add as a
+    friend and start chatting!
+  </p>
+  <app-search-bar
+    ParentComponent="threads"
+    (searchEvent)="onSearch($event)"
+  ></app-search-bar>
+
+  <div class="threads-container">
+    @if (displayedThreads.length === 0) {
+    <div class="no-threads">No threads available.</div>
+    } @for (thread of displayedThreads; track thread.id) {
+    <div
+      class="thread-card"
+      (mouseenter)="onMouseEnter($index)"
+      (mouseleave)="onMouseLeave($index)"
+    >
+      <div class="thread-header">
+        <h3 class="thread-title">{{ thread.title }}</h3>
+        <div class="thread-type">{{ thread.description }}</div>
+        <small class="thread-author">
+          by
+          <a [routerLink]="['/profile', thread.userId]">{{ thread.userId }}</a>
+        </small>
+        <span class="thread-game-title">Game: {{ thread.gameTitle }}</span>
+        <span class="thread-date">{{ thread.createdAt | date }}</span>
+      </div>
+
+      <div class="thread-content">
+        <p>{{ thread.mainComment }}</p>
+      </div>
+      <div class="comments-section">
+        @if (thread.comments.length === 0) {
+        <p class="no-comments">Be the first to comment!</p>
+        } @if (thread.comments.length !== 0) {
+        <h4>Comments</h4>
+        } @for (comment of thread.comments; track comment.id) {
+        <div class="comment">
+          <p>{{ comment.content }}</p>
+          <small>
+            Posted by
+            <a [routerLink]="['/profile', comment.userId]">{{
+              comment.userId
+            }}</a>
+            on {{ comment.createdAt | date }}
+          </small>
+          @if(userName == comment.userId) {
+          <button
+            class="delete-comment"
+            (click)="deleteComment(thread.id, comment.id)"
+          >
+            Delete
+          </button>
+          }
+        </div>
+        }
+      </div>
+      <button class="add-comment-btn" (click)="onAddCommentForm()">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="24"
+          viewBox="0 0 24 24"
+          width="24"
+        >
+          <path d="M0 0h24v24H0V0z" fill="none" />
+          <path
+            d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM17 11h-4v4h-2v-4H7V9h4V5h2v4h4v2z"
+          />
+        </svg>
+      </button>
+      @if(addCommentForm) {
+      <form (ngSubmit)="addComment(thread.id, newCommentContent)">
+        <mat-form-field class="comment-input">
+          <input
+            matInput
+            [(ngModel)]="newCommentContent"
+            name="newCommentContent"
+            placeholder="Add a comment"
+            required
+          />
+        </mat-form-field>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="submit-comment-btn"
+          [disabled]="!newCommentContent"
+        >
+          Submit
+        </button>
+      </form>
+      }
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="container mt-4">
+  <mat-card *ngIf="game; else noGameContent" class="row">
+    <div class="col-md-4">
+      <img
+        mat-card-image
+        [src]="game.thumbnail"
+        [alt]="game.title"
+        class="img-fluid rounded"
+      />
+    </div>
+    <div class="col-md-8">
+      <mat-card-title>{{ game.title }}</mat-card-title>
+      <mat-card-content>
+        <p *ngIf="game.short_description; else noShortDescription">
+          {{ game.short_description }}
+        </p>
+        <dl class="row">
+          <ng-container *ngIf="game.developer; else noDeveloper">
+            <dt class="col-sm-3">Developer:</dt>
+            <dd class="col-sm-9">{{ game.developer }}</dd>
+          </ng-container>
+
+          <ng-container *ngIf="game.publisher; else noPublisher">
+            <dt class="col-sm-3">Publisher:</dt>
+            <dd class="col-sm-9">{{ game.publisher }}</dd>
+          </ng-container>
+
+          <ng-container *ngIf="game.release_date; else noReleaseDate">
+            <dt class="col-sm-3">Release Date:</dt>
+            <dd class="col-sm-9">{{ game.release_date }}</dd>
+          </ng-container>
+
+          <ng-container *ngIf="game.genre; else noGenre">
+            <dt class="col-sm-3">Genre:</dt>
+            <dd class="col-sm-9">{{ game.genre }}</dd>
+          </ng-container>
+        </dl>
+        <h2>Description:</h2>
+        <p *ngIf="game.description; else noDescription">
+          {{ game.description }}
+        </p>
+        <h2>Minimum System Requirements:</h2>
+        <ul class="list-unstyled">
+          <ng-container *ngIf="game.minimum_system_requirements">
+            <li *ngIf="game.minimum_system_requirements.os; else noOS">
+              <strong>OS:</strong> {{ game.minimum_system_requirements.os }}
+            </li>
+            <li
+              *ngIf="
+                game.minimum_system_requirements.processor;
+                else noProcessor
+              "
+            >
+              <strong>Processor:</strong>
+              {{ game.minimum_system_requirements.processor }}
+            </li>
+            <li *ngIf="game.minimum_system_requirements.memory; else noMemory">
+              <strong>Memory:</strong>
+              {{ game.minimum_system_requirements.memory }}
+            </li>
+            <li
+              *ngIf="game.minimum_system_requirements.graphics; else noGraphics"
+            >
+              <strong>Graphics:</strong>
+              {{ game.minimum_system_requirements.graphics }}
+            </li>
+            <li
+              *ngIf="game.minimum_system_requirements.storage; else noStorage"
+            >
+              <strong>Storage:</strong>
+              {{ game.minimum_system_requirements.storage }}
+            </li>
+          </ng-container>
+        </ul>
+        <h2>Screenshots:</h2>
+        <mat-grid-list cols="3" rowHeight="2:1">
+          <mat-grid-tile
+            *ngFor="let screenshot of game.screenshots; else: noScreenshots"
+          >
+            <img
+              [src]="screenshot.image"
+              [alt]="game.title"
+              class="img-fluid rounded"
+            />
+          </mat-grid-tile>
+        </mat-grid-list>
+        <div class="bottom-buttons">
+          <button mat-raised-button>
+            <a *ngIf="game.game_url; else noGameURL" href="{{ game.game_url }}">
+              Play Now
+            </a>
+          </button>
+          <button mat-raised-button (click)="openDialog()">OPEN THREAD</button>
+        </div>
+      </mat-card-content>
+    </div>
+  </mat-card>
+  <ng-template #noGameContent>No game data available.</ng-template>
+  <ng-template #noShortDescription>No short description available.</ng-template>
+  <ng-template #noDeveloper>Developer information not available.</ng-template>
+  <ng-template #noPublisher>Publisher information not available.</ng-template>
+  <ng-template #noReleaseDate>Release date not available.</ng-template>
+  <ng-template #noGenre>Genre not available.</ng-template>
+  <ng-template #noDescription>Description not available.</ng-template>
+  <ng-template #noOS>OS information not available.</ng-template>
+  <ng-template #noProcessor>Processor information not available.</ng-template>
+  <ng-template #noMemory>Memory information not available.</ng-template>
+  <ng-template #noGraphics>Graphics information not available.</ng-template>
+  <ng-template #noStorage>Storage information not available.</ng-template>
+  <ng-template #noScreenshots>No screenshots available.</ng-template>
+  <ng-template #noGameURL>No game URL available.</ng-template>
+</div>

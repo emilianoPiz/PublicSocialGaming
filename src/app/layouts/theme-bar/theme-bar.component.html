@@ -1,0 +1,12 @@
+<div class="theme-switcher">
+  <button mat-icon-button style="cursor: pointer" (click)="toggleThemeBar()">
+    <mat-icon>palette</mat-icon>
+  </button>
+  <div class="theme-bar" *ngIf="themeBarVisible">
+    <ul>
+      <li *ngFor="let theme of themes" (click)="changeTheme(theme)">
+        {{ theme }}
+      </li>
+    </ul>
+  </div>
+</div>

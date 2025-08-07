@@ -1,0 +1,47 @@
+<div class="home-container">
+  <section class="banner" [@fadeInUp]="'in'">
+    <h1>@if (user) { Hi {{ user.name }}! } @else { Social Gaming }</h1>
+    <p>Chat for free, play, and connect with friends!</p>
+    <div>
+      <!--
+        <app-spinner></app-spinner>
+
+      -->
+    </div>
+    <div class="features">
+      <div class="feature" role="button" aria-label="Connect with Friends">
+        <img [src]="assetsPath + 'connect.webp'" alt="Connect" />
+        <h3>Connect with Friends</h3>
+        <p>Make friends and chat with them, your secrets are safe with us!</p>
+      </div>
+      <div class="feature" role="button" aria-label="Discuss Videogames">
+        <img [src]="assetsPath + 'discuss.webp'" alt="Discuss" />
+        <h3>Discuss Videogames</h3>
+        <p>Join discussions, open threads, and discover new games.</p>
+      </div>
+      <div class="feature" role="button" aria-label="See Game Details">
+        <img [src]="assetsPath + 'details.webp'" alt="Details" />
+        <h3>See Game Details</h3>
+        <p>Get detailed information on your favorite free-to-play games.</p>
+      </div>
+    </div>
+    @if (!user) {
+    <button class="cta-button" routerLink="/register" aria-label="Join Now">
+      Join Now
+    </button>
+    } @else {
+    <button class="cta-button" routerLink="/threads" aria-label="Go to Threads">
+      Go to Threads!
+    </button>
+    }
+  </section>
+
+  <section class="featured-games" #featuredGames>
+    <div>
+      <h2>Featured Games</h2>
+      <div *ngIf="isGamesVisible">
+        <app-games></app-games>
+      </div>
+    </div>
+  </section>
+</div>

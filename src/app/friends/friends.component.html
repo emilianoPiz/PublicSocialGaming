@@ -1,0 +1,31 @@
+<div class="friend-list-container">
+  <h1>Friends List</h1>
+  <ul class="friend-list">
+    @for (friend of friends; track friend.id) {
+    <li class="friend-list-item">
+      <div class="friend-card">
+        <div class="friend-avatar"></div>
+        <div class="friend-details">
+          <h2 class="friend-name">{{ friend.username }}</h2>
+          <div class="friend-actions">
+            <button class="message-button" (click)="messageFriend(friend.id)">
+              Message
+            </button>
+            <button class="unfriend-button" (click)="unfriend(friend.id)">
+              Unfriend
+            </button>
+          </div>
+        </div>
+      </div>
+    </li>
+    }
+  </ul>
+  @if(!friends || friends.length === 0){
+  <div class="no-friends-message">
+    <p>
+      You must be new here if you don't have any friends yet! Go to threads, add
+      somebody to your friends, and start to chat with them.
+    </p>
+  </div>
+  }
+</div>

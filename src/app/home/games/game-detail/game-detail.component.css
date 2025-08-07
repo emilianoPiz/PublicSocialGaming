@@ -1,0 +1,133 @@
+.container {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, var(--background-color) 0%, var(--primary-color) 100%);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+mat-card {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+mat-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.img-fluid {
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.img-fluid:hover {
+  transform: scale(1.05);
+}
+
+mat-card-title {
+  font-size: 1.75rem;
+  color: var(--primary-color);
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+mat-card-content {
+  p {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  dl {
+    dt {
+      font-weight: bold;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+
+    dd {
+      margin-left: 0;
+      margin-bottom: 1rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent-color);
+    }
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+  }
+
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+
+    li {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+
+      strong {
+        color: var(--accent-color);
+        margin-right: 0.5rem;
+      }
+
+      &::before {
+        content: '•';
+        color: var(--primary-color);
+        font-weight: bold;
+        margin-right: 0.5rem;
+      }
+    }
+  }
+
+  mat-grid-list {
+    margin-top: 1.5rem;
+
+    mat-grid-tile {
+      img {
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      img:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .bottom-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+
+    button {
+      background-color: var(--button-color);
+      color: var(--text-color);
+      margin-right: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+
+      &:hover {
+        background-color: var(--accent-color);
+        transform: scale(1.05);
+      }
+
+      a {
+        color: var(--text-color);
+        text-decoration: none;
+      }
+    }
+  }
+}
